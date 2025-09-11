@@ -54,14 +54,14 @@ describe('NotebooksController', () => {
     });
 
     it('debería manejar errores del servicio', async () => {
-      // Simulamos que el servicio tire un error
+      // Simulo que el servicio tire un error
       mockNotebooksService.findAll.mockRejectedValue(new Error('Error del servicio'));
-      // Verificamos que se tire una excepción
+      // Verifico que se tire una excepción
       await expect(controller.findAll()).rejects.toThrow();
     });
   });
 
-  // Acá testeamos el método de creación de una notebook, también para exito y error
+  // Acá testeo el método de creación de una notebook, también para exito y error
   describe('create', () => {
     it('debería crear un nuevo notebook', async () => {
       const newNotebook: CreateNotebookDto = { // Datos de entrada
